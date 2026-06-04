@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrBlog | Home</title>
+    <style>
+        /* Base Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a; 
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        /* Top Header Navigation */
+        header {
+            background-color: #1e293b;
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #334155;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            height: 45px;
+            cursor: pointer;
+        }
+
+        .logo-container svg {
+            height: 100%;
+            width: auto;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Modern Language Selector Dropdown */
+        .lang-selector {
+            background-color: #0f172a;
+            border: 1px solid #475569;
+            color: #94a3b8;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            outline: none;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .lang-selector:hover, .lang-selector:focus {
+            color: #f8fafc;
+            border-color: #38bdf8;
+        }
+
+        .lang-selector option {
+            background-color: #1e293b;
+            color: #f8fafc;
+        }
+
+        /* Control Buttons */
+        .btn-settings {
+            background: none;
+            border: 1px solid #475569;
+            color: #94a3b8;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .btn-settings:hover {
+            color: #f8fafc;
+            background-color: #334155;
+        }
+
+        .btn-login {
+            background-color: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background-color 0.2s;
+        }
+
+        .btn-login:hover {
+            background-color: #7dd3fc;
+        }
+
+        /* Main Screen Layout Elements */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #334155;
+            padding: 35px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            color: #f8fafc;
+        }
+
+        .hero p {
+            color: #94a3b8;
+        }
+
+        /* User ID Search */
+        .search-container {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .search-box {
+            flex-grow: 1;
+        }
+
+        .search-box input, .form-group input {
+            width: 100%;
+            background-color: #0f172a;
+            border: 1px solid #475569;
+            color: #f8fafc;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .search-box input:focus, .form-group input:focus {
+            border-color: #38bdf8;
+        }
+
+        .btn-search {
+            background-color: #334155;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-search:hover {
+            background-color: #475569;
+            border-color: #38bdf8;
+        }
+
+        /* Recommended Posts Feed */
+        .feed-section h2 {
+            margin-bottom: 20px;
+            color: #f1f5f9;
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .post-card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.2s, border-color 0.2s;
+            cursor: pointer;
+        }
+
+        .post-card:hover {
+            transform: translateY(-4px);
+            border-color: #38bdf8;
+        }
+
+        .post-user {
+            font-size: 0.85rem;
+            color: #38bdf8;
+            background-color: rgba(56, 189, 248, 0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .post-title {
+            font-size: 1.25rem;
+            color: #f1f5f9;
+            margin-bottom: 10px;
+        }
+
+        .post-excerpt {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Premium Login View Layout */
+        .login-container {
+            max-width: 440px;
+            margin: 40px auto;
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .login-container h2 {
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            color: #f8fafc;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .btn-submit-login {
+            width: 100%;
+            background-color: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit-login:hover {
+            background-color: #7dd3fc;
+        }
+
+        /* Premium OAuth Social Interface Grid */
+        .social-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin: 24px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .social-divider::before, .social-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #334155;
+        }
+
+        .social-divider:not(:empty)::before { margin-right: .75em; }
+        .social-divider:not(:empty)::after { margin-left: .75em; }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .btn-social {
+            background-color: #0f172a;
+            border: 1px solid #475569;
+            color: #e2e8f0;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-social svg {
+            flex-shrink: 0;
+        }
+
+        .btn-social:hover {
+            border-color: #38bdf8;
+            background-color: rgba(56, 189, 248, 0.02);
+            transform: translateY(-2px);
+        }
+
+        .signup-divider {
+            margin: 20px 0 12px 0;
+            border-top: 1px solid #334155;
+            padding-top: 20px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .btn-goto-signup {
+            background: none;
+            border: 1px solid #475569;
+            color: #38bdf8;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-goto-signup:hover {
+            border-color: #38bdf8;
+            background-color: rgba(56, 189, 248, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container" id="logo-btn">
+            <svg viewBox="0 0 400 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#00b4ff;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#b800ff;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="45" fill="url(#grad1)" />
+                <path d="M 30,30 L 30,60 C 30,70 35,75 50,75 C 65,75 70,70 70,60 L 70,30" stroke="white" stroke-width="11" fill="none" stroke-linecap="round"/>
+                <text x="110" y="72" font-family="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" font-size="65" font-weight="bold" fill="#ffffff">rBlog</text>
+            </svg>
+        </div>
+        
+        <div class="header-actions">
+            <select class="lang-selector" id="langSelect">
+                <option value="en" selected>🌐 English</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="it">Italiano</option>
+                <option value="ja">日本語</option>
+                <option value="zh">中文</option>
+                <option value="ar">العربية</option>
+                <option value="pt">Português</option>
+                <option value="ru">Русский</option>
+                <option value="ko">한국어</option>
+            </select>
+            
+            <button class="btn-settings" id="txt-settings">⚙️ Settings</button>
+            <button class="btn-login" id="txt-login">Log In</button>
+        </div>
+    </header>
+
+    <main>
+        <div id="view-home">
+            <div class="hero">
+                <h1 id="txt-hero-title">Discover Content</h1>
+                <p id="txt-hero-desc">Welcome to UrBlog. Search for active creators or explore trending posts from the cloud network feed below.</p>
+            </div>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="input-search" placeholder="Enter User ID to search (e.g., @creator123)...">
+                </div>
+                <button class="btn-search" id="txt-search-btn">Search User</button>
+            </div>
+
+            <div class="feed-section">
+                <h2 id="txt-feed-title">🔥 Recommended Posts</h2>
+                <div class="posts-grid">
+                    <div class="post-card">
+                        <span class="post-user">@tech_mind</span>
+                        <h3 class="post-title" id="txt-post1-title">Why Cloud IDEs are the Future</h3>
+                        <p class="post-excerpt" id="txt-post1-desc">Coding entirely inside a web browser is changing everything. Here is a breakdown of serverless dev environments and why you don't need a heavy local setup anymore...</p>
+                    </div>
+                    <div class="post-card">
+                        <span class="post-user">@design_hub</span>
+                        <h3 class="post-title" id="txt-post2-title">Mastering Dark Mode Design Layouts</h3>
+                        <p class="post-excerpt" id="txt-post2-desc">Creating modern user interfaces requires balancing deep background hues like slate or navy with high-contrast text layers and vibrant accents...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-login" style="display: none;">
+            <div class="login-container">
+                <h2 id="txt-login-title">Log In</h2>
+                
+                <div class="form-group">
+                    <input type="text" id="input-username" placeholder="Username or Email">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="input-password" placeholder="Password">
+                </div>
+                
+                <button class="btn-submit-login" id="txt-submit-login">Log In</button>
+                
+                <div class="social-divider" id="txt-social-divider">Or continue with</div>
+                
+                <div class="social-grid">
+                    <button class="btn-social" id="btn-oauth-google">
+                        <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path fill="#4285F4" d="M23.49 12.275c0-.826-.074-1.62-.21-2.387H12v4.512h6.44c-.277 1.454-1.096 2.686-2.325 3.512v2.918h3.766c2.203-2.029 3.473-5.016 3.473-8.555z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.073 7.936-2.918l-3.766-2.918c-1.046.7-2.383 1.12-3.93 1.12-3.023 0-5.58-2.04-6.492-4.786H1.833v3.014A11.992 11.992 0 0012 24z"/>
+                            <path fill="#FBBC05" d="M5.508 14.508c-.233-.7-.367-1.446-.367-2.222.01-.777.143-1.523.367-2.223V7.05H1.833A11.983 11.983 0 000 12c0 1.83.411 3.567 1.139 5.123l3.664-2.615z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.763 0 3.344.606 4.587 1.794l3.434-3.434C17.943 1.194 15.236 0 12 0 7.31 0 3.254 2.686 1.139 6.616l3.664 2.892c.913-2.746 3.47-4.758 6.497-4.758z"/>
+                        </svg>
+                        Google
+                    </button>
+                    
+                    <button class="btn-social" id="btn-oauth-x">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        X
+                    </button>
+                    
+                    <button class="btn-social" id="btn-oauth-apple">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.21.67-2.93 1.49-.62.69-1.16 1.84-1.01 2.96 1.12.09 2.26-.58 2.95-1.39z"/>
+                        </svg>
+                        Apple
+                    </button>
+                    
+                    <button class="btn-social" id="btn-oauth-phone">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                        </svg>
+                        <span id="txt-oauth-phone">Phone</span>
+                    </button>
+                </div>
+                
+                <div class="signup-divider" id="txt-signup-divider">Don't have an account?</div>
+                <button class="btn-goto-signup" id="txt-signup-btn">Sign Up</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const dictionary = {
+            en: {
+                settings: "⚙️ Settings", login: "Log In", heroTitle: "Discover Content",
+                heroDesc: "Welcome to UrBlog. Search for active creators or explore trending posts from the cloud network feed below.",
+                searchPlaceholder: "Enter User ID to search (e.g., @creator123)...", searchBtn: "Search User",
+                feedTitle: "🔥 Recommended Posts", post1Title: "Why Cloud IDEs are the Future",
+                post1Desc: "Coding entirely inside a web browser is changing everything. Here is a breakdown of serverless dev environments and why you don't need a heavy local setup anymore...",
+                post2Title: "Mastering Dark Mode Design Layouts",
+                post2Desc: "Creating modern user interfaces requires balancing deep background hues like slate or navy with high-contrast text layers and vibrant accents...",
+                loginTitle: "Log In", userPlaceholder: "Username or Email", passPlaceholder: "Password",
+                socialDivider: "Or continue with", oauthPhone: "Phone",
+                signupDivider: "Don't have an account?", signupBtn: "Sign Up"
+            },
+            ko: {
+                settings: "⚙️ 설정", login: "로그인", heroTitle: "콘텐츠 탐색",
+                heroDesc: "UrBlog에 오신 것을 환영합니다. 활성 크리에이터를 검색하거나 트렌딩 포스트를 확인해보세요.",
+                searchPlaceholder: "검색할 사용자 ID를 입력하세요 (예: @creator123)...", searchBtn: "사용자 검색",
+                feedTitle: "🔥 추천 포스트", post1Title: "클라우드 IDE가 미래인 이유",
+                post1Desc: "웹 브라우저 내부에서 온전히 코딩하는 방식이 모든 것을 바꾸고 있습니다. 서버리스 개발 환경의 분석과 더 이상 무거운 로컬 셋업이 필요 없는 이유를 알아봅니다...",
+                post2Title: "다크 모드 디자인 레이아웃 마스터하기",
+                post2Desc: "현대적인 사용자 인터페이스를 만들려면 슬레이트나 네이비 같은 깊은 배경 색조와 고대비 텍스트 레이어, 활기찬 강조 색상의 균형이 필요합니다...",
+                loginTitle: "로그인", userPlaceholder: "사용자 이름 또는 이메일", passPlaceholder: "비밀번호",
+                socialDivider: "또는 다음 계정으로 계속", oauthPhone: "전화번호",
+                signupDivider: "계정이 없으신가요?", signupBtn: "회원가입"
+            },
+            es: {
+                settings: "⚙️ Ajustes", login: "Iniciar Sesión", heroTitle: "Descubrir Contenido",
+                heroDesc: "Bienvenido a UrBlog. Busque creadores activos o explore las publicaciones más populares en el feed de la red de nube a continuación.",
+                searchPlaceholder: "Ingrese el ID de usuario para buscar (ej. @creator123)...", searchBtn: "Buscar Usuario",
+                feedTitle: "🔥 Publicaciones Recomendadas", post1Title: "Por qué los IDE en la nube son el futuro",
+                post1Desc: "Programar completamente dentro de un navegador web lo está cambiando todo. Aquí hay un desglose de los entornos de desarrollo sin servidor...",
+                post2Title: "Dominando los diseños de modo oscuro",
+                post2Desc: "La creación de interfaces de usuario modernas requiere equilibrar tonos de fondo profundos con capas de texto de alto contraste...",
+                loginTitle: "Iniciar Sesión", userPlaceholder: "Usuario o Correo Electrónico", passPlaceholder: "Contraseña",
+                socialDivider: "O continuar con", oauthPhone: "Teléfono",
+                signupDivider: "¿No tienes una cuenta?", signupBtn: "Registrarse"
+            },
+            fr: {
+                settings: "⚙️ Paramètres", login: "Connexion", heroTitle: "Découvrir du contenu",
+                heroDesc: "Bienvenue sur UrBlog. Recherchez des créateurs actifs ou explorez les posts tendances du réseau.",
+                searchPlaceholder: "Entrez l'ID utilisateur à rechercher...", searchBtn: "Chercher l'utilisateur",
+                feedTitle: "🔥 Posts Recommandés", post1Title: "Pourquoi les IDE Cloud sont l'avenir",
+                post1Desc: "Coder entièrement dans un navigateur change tout. Voici une analyse des environnements de développement sans serveur...",
+                post2Title: "Maîtriser le design du mode sombre",
+                post2Desc: "Créer des interfaces modernes nécessite un équilibre des teintes sombres avec des calques de texte à fort contraste...",
+                loginTitle: "Connexion", userPlaceholder: "Nom d'utilisateur ou Email", passPlaceholder: "Mot de passe",
+                socialDivider: "Ou continuer avec", oauthPhone: "Téléphone",
+                signupDivider: "Vous n'avez pas de compte?", signupBtn: "S'inscrire"
+            },
+            it: {
+                settings: "⚙️ Impostazioni", login: "Accedi", heroTitle: "Scopri Contenuti",
+                heroDesc: "Benvenuto su UrBlog. Cerca creatori attivi o esplora i post di tendenza dalla rete cloud.",
+                searchPlaceholder: "Inserisci l'ID utente da cercare...", searchBtn: "Cerca Utente",
+                feedTitle: "🔥 Post Consigliati", post1Title: "Perché gli IDE Cloud sono il futuro",
+                post1Desc: "Programmare interamente nel browser sta cambiando tutto. Ecco un'analisi dei sistemi serverless...",
+                post2Title: "Master nel Design della Modalità Scura",
+                post2Desc: "Creare interfacce moderne richiede il bilanciamento delle sfumature di sfondo con livelli di testo ad alto contrasto...",
+                loginTitle: "Accedi", userPlaceholder: "Nome utente o Email", passPlaceholder: "Password",
+                socialDivider: "O continua con", oauthPhone: "Telefono",
+                signupDivider: "Non hai un account?", signupBtn: "Registrati"
+            },
+            ja: {
+                settings: "⚙️ 設定", login: "ログイン", heroTitle: "コンテンツを発見",
+                heroDesc: "UrBlogへようこそ。アクティブなクリエイター의 검색이나 트렌드投稿의 체크가できます。",
+                searchPlaceholder: "ユーザーIDを入力してください...", searchBtn: "ユーザー検索",
+                feedTitle: "🔥 おすすめの投稿", post1Title: "クラウドIDEが未来である理由",
+                post1Desc: "ブラウザ内でのコーディングがすべてを変えています。サーバーレス開発環境의 분석はこちら...",
+                post2Title: "ダークモードデザインの極意",
+                post2Desc: "モダンなUIを作るには、スレートやネイビーのような深い背景色と高コントラストなテキストのバランスが必要です...",
+                loginTitle: "ログイン", userPlaceholder: "ユーザー名またはメールアドレス", passPlaceholder: "パスワード",
+                socialDivider: "或者次で続行", oauthPhone: "電話番号",
+                signupDivider: "アカウントをお持ちでないですか？", signupBtn: "新規登録"
+            },
+            zh: {
+                settings: "⚙️ 设置", login: "登录", heroTitle: "发现内容",
+                heroDesc: "欢迎来到 UrBlog。搜索活跃创作者或浏览下方的云网络热门文章。",
+                searchPlaceholder: "输入用户ID进行搜索...", searchBtn: "搜索用户",
+                feedTitle: "🔥 推荐文章", post1Title: "为什么云端 IDE 是未来",
+                post1Desc: "完全在浏览器中编码正在改变一切。这里是无服务器开发环境的详细 analysis...",
+                post2Title: "掌控暗黑模式设计布局",
+                post2Desc: "打造现代UI需要平衡深色背景色调与高对比度文字层及鲜艳色彩...",
+                loginTitle: "登录", userPlaceholder: "用户名或电子邮箱", passPlaceholder: "密码",
+                socialDivider: "或使用以下方式登录", oauthPhone: "手机号",
+                signupDivider: "还没有账号？", signupBtn: "注册"
+            },
+            ar: {
+                settings: "⚙️ الإعدادات", login: "تسجيل الدخول", heroTitle: "اكتشف المحتوى",
+                heroDesc: "مرحبًا بك في UrBlog. ابحث عن المبدعين النشطين أو استكشف المنشورات الشائعة أدناه.",
+                searchPlaceholder: "أدخل معرف المستخدم للبحث...", searchBtn: "بحث عن مستخدم",
+                feedTitle: "🔥 المنشورات الموصى بها", post1Title: "لماذا تكنولوجيا التطوير السحابية هي المستقبل",
+                post1Desc: "البرمجة بالكامل داخل متصفح الويب تغير كل شيء. إليك تفصيلًا لبيئات التطوير السحابية...",
+                post2Title: "إتقان تصميم الوضع الداكن",
+                post2Desc: "يتطلب إنشاء واجهات مستخدم حديثة توازن الألوان الداكنة مثل الأردوازي مع طبقات نصية عالية التباين...",
+                loginTitle: "تسجيل الدخول", userPlaceholder: "اسم المستخدم أو البريد الإلكتروني", passPlaceholder: "كلمة المرور",
+                socialDivider: "أأو المتابعة باستخدام", oauthPhone: "الهاتف",
+                signupDivider: "ليس لديك حساب？", signupBtn: "إنشاء حساب"
+            },
+            pt: {
+                settings: "⚙️ Configurações", login: "Entrar", heroTitle: "Descobrir Conteúdo",
+                heroDesc: "Bem-vindo ao UrBlog. Busque criadores ativos ou explore os posts mais populares da rede abaixo.",
+                searchPlaceholder: "Digite o ID do usuário para buscar...", searchBtn: "Buscar Usuário",
+                feedTitle: "🔥 Posts Recomendados", post1Title: "Por que IDEs na Nuvem são o Futuro",
+                post1Desc: "Codificar totalmente no navegador está mudando tudo. Veja uma análise dos ambientes serverless...",
+                post2Title: "Dominando o Design de Modo Escuro",
+                post2Desc: "Criar interfaces modernas exige equilibrar tons profundos como ardósia com camadas de texto de alto contraste...",
+                loginTitle: "Entrar", userPlaceholder: "Nome de usuário ou E-mail", passPlaceholder: "Senha",
+                socialDivider: "Ou continue com", oauthPhone: "Celular",
+                signupDivider: "Não tem uma conta?", signupBtn: "Cadastrar-se"
+            },
+            ru: {
+                settings: "⚙️ Настройки", login: "Войти", heroTitle: "Поиск контента",
+                heroDesc: "Добро пожаловать в UrBlog. Ищите авторов или читайте популярные посты из ленты ниже.",
+                searchPlaceholder: "Введите ID пользователя для поиска...", searchBtn: "Найти пользователя",
+                feedTitle: "🔥 Рекомендуемые посты", post1Title: "Почему облачные IDE — это будущее",
+                post1Desc: "Программирование прямо в браузере меняет всё. Вот подробный разбор серверных сред разработки...",
+                post2Title: "Мастерство дизайна темной темы",
+                post2Desc: "Создание современных интерфейсов требует баланса глубоких тонов с высококонтрастными текстовыми слоями...",
+                loginTitle: "Войти", userPlaceholder: "Имя пользователя или Email", passPlaceholder: "Пароль",
+                socialDivider: "Или войти через", oauthPhone: "Телефон",
+                signupDivider: "Нет аккаунта?", signupBtn: "Регистрация"
+            }
+        };
+
+        const langSelect = document.getElementById('langSelect');
+        const viewHome = document.getElementById('view-home');
+        const viewLogin = document.getElementById('view-login');
+        const btnLoginHeader = document.getElementById('txt-login');
+        const btnLogoHome = document.getElementById('logo-btn');
+
+        btnLoginHeader.addEventListener('click', () => {
+            viewHome.style.display = 'none';
+            viewLogin.style.display = 'block';
+        });
+
+        btnLogoHome.addEventListener('click', () => {
+            viewLogin.style.display = 'none';
+            viewHome.style.display = 'block';
+        });
+
+        langSelect.addEventListener('change', (e) => {
+            const selectedLang = e.target.value;
+            const langData = dictionary[selectedLang] || dictionary['en'];
+
+            document.getElementById('txt-settings').innerText = langData.settings;
+            document.getElementById('txt-login').innerText = langData.login;
+            
+            document.getElementById('txt-hero-title').innerText = langData.heroTitle;
+            document.getElementById('txt-hero-desc').innerText = langData.heroDesc;
+            document.getElementById('input-search').placeholder = langData.searchPlaceholder;
+            document.getElementById('txt-search-btn').innerText = langData.searchBtn;
+            document.getElementById('txt-feed-title').innerText = langData.feedTitle;
+            document.getElementById('txt-post1-title').innerText = langData.post1Title;
+            document.getElementById('txt-post1-desc').innerText = langData.post1Desc;
+            document.getElementById('txt-post2-title').innerText = langData.post2Title;
+            document.getElementById('txt-post2-desc').innerText = langData.post2Desc;
+
+            document.getElementById('txt-login-title').innerText = langData.loginTitle;
+            document.getElementById('input-username').placeholder = langData.userPlaceholder;
+            document.getElementById('input-password').placeholder = langData.passPlaceholder;
+            document.getElementById('txt-submit-login').innerText = langData.login;
+            document.getElementById('txt-social-divider').innerText = langData.socialDivider;
+            document.getElementById('txt-oauth-phone').innerText = langData.oauthPhone;
+            document.getElementById('txt-signup-divider').innerText = langData.signupDivider;
+            document.getElementById('txt-signup-btn').innerText = langData.signupBtn;
+        });
+    </script>
+</body>
+</html>
